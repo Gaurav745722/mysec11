@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Find Your Next Adventure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+        
+        /* Left Section - Background Image with Heading */
+        .left-section {
+            flex: 1;
+            background: linear-gradient(
+                to bottom,
+                rgba(26, 46, 38, 0.6),
+                rgba(26, 46, 38, 0.8)
+            ),
+            url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+            color: white;
+        }
+        
+        .left-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 600px;
+        }
+        
+        .left-heading {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            line-height: 1.2;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+        
+        .login-btn-left {
+            background: rgba(255, 255, 255, 0.95);
+            color: #1a2e26;
+            border: none;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-size: 1.6rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-btn-left::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(26, 46, 38, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .login-btn-left:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            background: white;
+        }
+        
+        .login-btn-left:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .login-btn-left:active {
+            transform: translateY(-1px);
+        }
+        
+        /* Right Section - Signup Form */
+        .right-section {
+            flex: 1;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+            overflow-y: auto;
+        }
+        
+        .form-container {
+            width: 100%;
+            max-width: 450px;
+            padding: 0 15px;
+        }
+        
+        .form-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3436;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        
+        .form-subtitle {
+            font-size: 15px;
+            color: #636e72;
+            margin-bottom: 32px;
+            font-weight: 400;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2d3436;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #dfe6e9;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #2d3436;
+            transition: all 0.3s ease;
+            background: white;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #74b9ff;
+            box-shadow: 0 0 0 3px rgba(116, 185, 255, 0.2);
+        }
+        
+        .form-group input::placeholder {
+            color: #b2bec3;
+            font-size: 15px;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #636e72;
+            font-size: 16px;
+            background: none;
+            border: none;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+        
+        .password-toggle:hover {
+            background: #f1f2f6;
+            color: #2d3436;
+        }
+        
+        .hint-text {
+            color: #636e72;
+            font-size: 13px;
+            margin-top: 6px;
+            display: block;
+        }
+        
+        .signup-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #28a745, #218838);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .signup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .signup-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 2.5rem 0;
+            color: #999;
+            font-size: 1.2rem;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e0e0e0;
+        }
+        
+        .divider span {
+            padding: 0 1.5rem;
+            font-weight: 500;
+        }
+        
+        .social-login {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        
+        .social-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 2px solid #e0e0e0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a2e26;
+        }
+        
+        .social-btn:hover {
+            border-color: #4a7c59;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(74, 124, 89, 0.2);
+        }
+        
+        .social-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 1.3rem;
+            color: #666;
+        }
+        
+        .login-link a {
+            color: #4a7c59;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .login-link a:hover {
+            color: #3d6b4a;
+            text-decoration: underline;
+        }
+        
+        .auth-message {
+            padding: 1.2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 1.2rem;
+            display: none;
+        }
+        
+        .auth-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .auth-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .password-requirements {
+            font-size: 1.2rem;
+            color: #999;
+            margin-top: 0.5rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .left-heading {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            
+            .left-section {
+                min-height: 40vh;
+                padding: 2rem;
+            }
+            
+            .left-heading {
+                font-size: 2.2rem;
+                margin-bottom: 2rem;
+            }
+            
+            .login-btn-left {
+                padding: 1rem 2.5rem;
+                font-size: 1.2rem;
+            }
+            
+            .right-section {
+                padding: 2rem;
+                min-height: 60vh;
+            }
+            
+            .form-title {
+                font-size: 1.8rem;
+            }
+            
+            .form-subtitle {
+                font-size: 1.2rem;
+                margin-bottom: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .left-section {
+                min-height: 35vh;
+                padding: 1.5rem;
+            }
+            
+            .left-heading {
+                font-size: 1.8rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .login-btn-left {
+                padding: 0.9rem 2rem;
+                font-size: 1.3rem;
+            }
+            
+            .right-section {
+                padding: 1.5rem;
+            }
+            
+            .form-group {
+                margin-bottom: 1.5rem;
+            }
+            
+            .form-group label {
+                font-size: 1.3rem;
+                margin-bottom: 0.6rem;
+            }
+            
+            .form-group input {
+                padding: 1.1rem 1.3rem;
+                font-size: 1.2rem;
+            }
+            
+            .signup-btn {
+                padding: 1.3rem;
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Left Section - Background with Heading -->
+    <div class="left-section">
+        <div class="left-content">
+            <h1 class="left-heading">Find Your Next Adventure.</h1>
+            <a href="/login" class="login-btn-left">Login</a>
+        </div>
+    </div>
+    
+    <!-- Right Section - Signup Form -->
+    <div class="right-section">
+        <div class="form-container">
+            <h1 class="form-title">Create Account</h1>
+            <p class="form-subtitle">Join us to start your journey</p>
+            
+            <div id="auth-message" class="auth-message"></div>
+            
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" name="password" placeholder="Create a password" minlength="6" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="hint-text">Minimum 6 characters</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="confirmPassword" name="confirm_password" placeholder="Confirm your password" minlength="6" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="signup-btn">Sign Up</button>
+                
+                <div class="divider">
+                    <span>or continue with</span>
+                </div>
+                
+                <div class="social-login">
+                    <button type="button" class="social-btn google" onclick="handleSocialLogin('google')">
+                        <i class="fab fa-google"></i>
+                    </button>
+                    <button type="button" class="social-btn facebook" onclick="handleSocialLogin('facebook')">
+                        <i class="fab fa-facebook-f"></i>
+                    </button>
+                    <button type="button" class="social-btn github" onclick="handleSocialLogin('github')">
+                        <i class="fab fa-github"></i>
+                    </button>
+                </div>
+                
+                <p class="login-link">
+                    Already have an account? <a href="/login">Log in</a>
+                </p>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        const signupForm = document.getElementById('signup-form');
+        const authMessage = document.getElementById('auth-message');
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirmPassword');
+        const signupBtn = document.querySelector('.signup-btn');
+        
+        // Toggle password visibility function
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            const toggleBtn = field.parentElement.querySelector('.password-toggle');
+            const icon = toggleBtn.querySelector('i');
+            
+            if (field.type === 'password') {
+                field.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                field.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+        
+        // Validate password match
+        if (confirmPassword) {
+            confirmPassword.addEventListener('input', () => {
+                if (password.value !== confirmPassword.value) {
+                    confirmPassword.setCustomValidity('Passwords do not match');
+                } else {
+                    confirmPassword.setCustomValidity('');
+                }
+            });
+        }
+        
+        // Handle form submission
+        if (signupForm) {
+            signupForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                // Check password match
+                if (password.value !== confirmPassword.value) {
+                    authMessage.className = 'auth-message error';
+                    authMessage.textContent = 'Passwords do not match!';
+                    authMessage.style.display = 'block';
+                    return;
+                }
+                
+                const formData = new FormData(signupForm);
+                const originalBtnText = signupBtn.textContent.trim();
+                
+                signupBtn.disabled = true;
+                signupBtn.classList.add('loading');
+                signupBtn.textContent = 'Creating Account...';
+                authMessage.style.display = 'none';
+                
+                try {
+                    const response = await fetch('/api/signup', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        authMessage.className = 'auth-message success';
+                        authMessage.textContent = data.message || 'Account created successfully! Redirecting to login...';
+                        authMessage.style.display = 'block';
+                        
+                        setTimeout(() => {
+                            window.location.href = '/login';
+                        }, 2000);
+                    } else {
+                        authMessage.className = 'auth-message error';
+                        authMessage.textContent = data.message || 'Signup failed. Please try again.';
+                        authMessage.style.display = 'block';
+                        signupBtn.disabled = false;
+                        signupBtn.classList.remove('loading');
+                        signupBtn.textContent = originalBtnText;
+                    }
+                } catch (error) {
+                    authMessage.className = 'auth-message error';
+                    authMessage.textContent = 'Connection error. Please try again.';
+                    authMessage.style.display = 'block';
+                    signupBtn.disabled = false;
+                    signupBtn.classList.remove('loading');
+                    signupBtn.textContent = originalBtnText;
+                    console.error('Error:', error);
+                }
+            });
+        }
+        
+        // Handle social login
+        function handleSocialLogin(provider) {
+            alert(`${provider.charAt(0).toUpperCase() + provider.slice(1)} login will be implemented soon!`);
+            // Future implementation for social login
+        }
+    </script>
+</body>
+</html>

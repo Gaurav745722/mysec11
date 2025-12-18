@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Find Your Next Adventure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+        
+        /* Left Section - Background Image with Heading */
+        .left-section {
+            flex: 1;
+            background: linear-gradient(
+                to bottom,
+                rgba(26, 46, 38, 0.6),
+                rgba(26, 46, 38, 0.8)
+            ),
+            url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+            color: white;
+        }
+        
+        .left-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 600px;
+        }
+        
+        .left-heading {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            line-height: 1.2;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+        
+        .signup-btn-left {
+            background: rgba(255, 255, 255, 0.95);
+            color: #1a2e26;
+            border: none;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-size: 1.6rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .signup-btn-left::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(26, 46, 38, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .signup-btn-left:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            background: white;
+        }
+        
+        .signup-btn-left:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .signup-btn-left:active {
+            transform: translateY(-1px);
+        }
+        
+        /* Right Section - Login Form */
+        .right-section {
+            flex: 1;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+            overflow-y: auto;
+        }
+        
+        .form-container {
+            width: 100%;
+            max-width: 450px;
+        }
+        
+        .form-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1a2e26;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-subtitle {
+            font-size: 1.4rem;
+            color: #666;
+            margin-bottom: 3rem;
+            font-weight: 400;
+        }
+        
+        .form-group {
+            margin-bottom: 2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: #1a2e26;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 1.3rem 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1.5rem;
+            color: #1a2e26;
+            transition: all 0.3s;
+            background: white;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #4a7c59;
+            box-shadow: 0 0 0 4px rgba(74, 124, 89, 0.1);
+        }
+        
+        .form-group input::placeholder {
+            color: #999;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #999;
+            font-size: 1.6rem;
+            transition: color 0.3s;
+        }
+        
+        .password-toggle:hover {
+            color: #4a7c59;
+        }
+        
+        .forgot-password {
+            text-align: right;
+            margin-bottom: 2rem;
+        }
+        
+        .forgot-password a {
+            color: #4a7c59;
+            text-decoration: none;
+            font-size: 1.4rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .forgot-password a:hover {
+            color: #3d6b4a;
+            text-decoration: underline;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #4a7c59 0%, #5a9a6a 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(74, 124, 89, 0.3);
+        }
+        
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 124, 89, 0.4);
+        }
+        
+        .login-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .login-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .login-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 0.9; }
+        }
+        
+        .login-btn.loading {
+            background: linear-gradient(135deg, #3d6b4a 0%, #4a8a5a 100%);
+        }
+        
+        .login-btn .btn-icon {
+            display: none;
+            margin-right: 0.8rem;
+            animation: spin 1s linear infinite;
+        }
+        
+        .login-btn.loading .btn-icon {
+            display: inline-block;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 2.5rem 0;
+            color: #999;
+            font-size: 1.4rem;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e0e0e0;
+        }
+        
+        .divider span {
+            padding: 0 1.5rem;
+            font-weight: 500;
+        }
+        
+        .social-login {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        
+        .social-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 2px solid #e0e0e0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a2e26;
+        }
+        
+        .social-btn:hover {
+            border-color: #4a7c59;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(74, 124, 89, 0.2);
+        }
+        
+        .social-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .signup-link {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 1.5rem;
+            color: #666;
+        }
+        
+        .signup-link a {
+            color: #4a7c59;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .signup-link a:hover {
+            color: #3d6b4a;
+            text-decoration: underline;
+        }
+        
+        .auth-message {
+            padding: 1.2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 1.4rem;
+            display: none;
+        }
+        
+        .auth-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .auth-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .left-heading {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            
+            .left-section {
+                min-height: 40vh;
+                padding: 2rem;
+            }
+            
+            .left-heading {
+                font-size: 2.2rem;
+                margin-bottom: 2rem;
+            }
+            
+            .signup-btn-left {
+                padding: 1rem 2.5rem;
+                font-size: 1.4rem;
+            }
+            
+            .right-section {
+                padding: 2rem;
+                min-height: 60vh;
+            }
+            
+            .form-title {
+                font-size: 1.8rem;
+            }
+            
+            .form-subtitle {
+                font-size: 1.2rem;
+                margin-bottom: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .left-section {
+                min-height: 35vh;
+                padding: 1.5rem;
+            }
+            
+            .left-heading {
+                font-size: 1.8rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .signup-btn-left {
+                padding: 0.9rem 2rem;
+                font-size: 1.3rem;
+            }
+            
+            .right-section {
+                padding: 1.5rem;
+            }
+            
+            .form-group {
+                margin-bottom: 1.5rem;
+            }
+            
+            .form-group label {
+                font-size: 1.3rem;
+                margin-bottom: 0.6rem;
+            }
+            
+            .form-group input {
+                padding: 1.1rem 1.3rem;
+                font-size: 1.4rem;
+            }
+            
+            .login-btn {
+                padding: 1.3rem;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Left Section - Background with Heading -->
+    <div class="left-section">
+        <div class="left-content">
+            <h1 class="left-heading">Find Your Next Adventure.</h1>
+            <a href="/signup" class="signup-btn-left">Sign Up</a>
+        </div>
+    </div>
+    
+    <!-- Right Section - Login Form -->
+    <div class="right-section">
+        <div class="form-container">
+            <h2 class="form-title">Welcome Back</h2>
+            <p class="form-subtitle">Good to have you back</p>
+            
+            <div id="auth-message" class="auth-message"></div>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email">Email or username</label>
+                    <div class="input-wrapper">
+                        <input type="text" name="email" id="email" placeholder="Enter your email or username" required autocomplete="username">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" name="password" id="password" placeholder="Enter your password" required autocomplete="current-password">
+                        <i class="fas fa-eye password-toggle" id="togglePassword"></i>
+                    </div>
+                </div>
+                
+                <div class="forgot-password">
+                    <a href="#">Forgot your password?</a>
+                </div>
+                
+                <button type="submit" id="login-btn" class="login-btn">
+                    <i class="fas fa-spinner btn-icon"></i>
+                    Login
+                </button>
+            </form>
+            
+            <div class="divider">
+                <span>or login with</span>
+            </div>
+            
+            <div class="social-login">
+                <button class="social-btn" type="button" title="Login with Google" onclick="handleSocialLogin('google')">
+                    <span style="font-weight: 700;">G</span>
+                </button>
+                <button class="social-btn" type="button" title="Login with Facebook" onclick="handleSocialLogin('facebook')">
+                    <span style="font-weight: 700;">f</span>
+                </button>
+            </div>
+            
+            <div class="signup-link">
+                Don't Have An Account? <a href="/signup">Sign Up</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const loginForm = document.getElementById('login-form');
+        const authMessage = document.getElementById('auth-message');
+        const loginBtn = document.getElementById('login-btn');
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        
+        // Toggle password visibility
+        togglePassword.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            togglePassword.classList.toggle('fa-eye');
+            togglePassword.classList.toggle('fa-eye-slash');
+        });
+        
+        // Handle form submission
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(loginForm);
+            const originalBtnText = loginBtn.textContent.trim();
+            
+            loginBtn.disabled = true;
+            loginBtn.classList.add('loading');
+            loginBtn.textContent = 'Logging in...';
+            authMessage.style.display = 'none';
+            
+            const isBackendHost = /localhost:5000|127\.0\.0\.1:5000$/.test(window.location.host);
+            const base = isBackendHost ? window.location.origin : 'http://localhost:5000';
+            try {
+                const response = await fetch(`${base}/api/login`, {
+                    method: 'POST',
+                    body: formData,
+                    credentials: 'include'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    authMessage.className = 'auth-message success';
+                    authMessage.textContent = data.message || 'Login successful! Redirecting...';
+                    authMessage.style.display = 'block';
+                    
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 1000);
+                } else {
+                    authMessage.className = 'auth-message error';
+                    authMessage.textContent = data.message || 'Login failed. Please try again.';
+                    authMessage.style.display = 'block';
+                    loginBtn.disabled = false;
+                    loginBtn.classList.remove('loading');
+                    loginBtn.textContent = originalBtnText;
+                }
+            } catch (error) {
+                authMessage.className = 'auth-message error';
+                authMessage.textContent = 'Connection error. Please try again.';
+                authMessage.style.display = 'block';
+                loginBtn.disabled = false;
+                loginBtn.classList.remove('loading');
+                loginBtn.textContent = originalBtnText;
+                console.error('Error:', error);
+            }
+        });
+        
+        // Handle social login
+        function handleSocialLogin(provider) {
+            alert(`${provider.charAt(0).toUpperCase() + provider.slice(1)} login will be implemented soon!`);
+            // Future implementation for social login
+        }
+    </script>
+</body>
+</html>
